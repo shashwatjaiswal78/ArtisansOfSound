@@ -1,6 +1,7 @@
 # For Hostinger shared hosting only. Not needed on Vercel.
 RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^artisansofsound\.in$ [NC]
-RewriteRule ^(.*)$ https://www.artisansofsound.in/$1 [L,R=301]
+RewriteCond %{HTTP_HOST} ^artistbridge\.in$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^(www\.)?artisansofsound\.in$ [NC]
+RewriteRule ^(.*)$ https://www.artistbridge.in/$1 [L,R=301]
 ErrorDocument 404 /404.html

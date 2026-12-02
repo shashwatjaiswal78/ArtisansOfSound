@@ -9,7 +9,7 @@ Commit the generated files; Vercel serves them as they are (no build step).
 import json, html, re, os, shutil, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://www.artisansofsound.in"
+SITE = "https://www.artistbridge.in"
 WA = "https://wa.me/919129237566?text=Hi%20Artist%20Bridge%2C%20I%20would%20like%20a%20quote%20for%20an%20event."
 esc = lambda s: html.escape(str(s), quote=True)
 

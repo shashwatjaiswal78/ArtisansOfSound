@@ -1,4 +1,4 @@
-/* Google Analytics 4 for artisansofsound.in. Loaded on every page with <script src="/analytics.js" defer>.
+/* Google Analytics 4 for artistbridge.in. Loaded on every page with <script src="/analytics.js" defer>.
    Sends page views plus these events:
      whatsapp_click  any link to wa.me (floating button, artist "Book", "Ask for videos" ...)
      phone_click     tel: links

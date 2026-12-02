@@ -48,6 +48,28 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "artisansofsound.in"
+        }
+      ],
+      "destination": "https://www.artistbridge.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.artisansofsound.in"
+        }
+      ],
+      "destination": "https://www.artistbridge.in/:path*",
+      "permanent": true
+    },
+    {
       "source": "/corporate/conferences-summits/",
       "destination": "/corporate/conferences-summits-business-events/",
       "permanent": false
