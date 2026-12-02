@@ -26,7 +26,7 @@ Change it once and every page updates. Then run python3 tools/build.py and commi
 
 NOTES
 - The site shows no phone numbers, emails or fees. The workbook stays private.
-- The enquiry form opens WhatsApp (+91 91292 37566) or copies an email to artisanofsounds@gmail.com. Check both are the ones you want public.
+- The enquiry form opens WhatsApp (+91 91292 37566) or copies an email to artistbridge.in@gmail.com. Check both are the ones you want public.
 - The "19 states" figure on the home page was not changed. Update it if the wider network changes the count.
 
 ARTIST VIDEOS
