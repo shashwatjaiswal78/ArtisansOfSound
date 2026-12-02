@@ -10,7 +10,7 @@ import json, html, re, os, shutil, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.artisansofsound.in"
-WA = "https://wa.me/919129237566?text=Hi%20Artisans%20of%20Sound%2C%20I%20would%20like%20a%20quote%20for%20an%20event."
+WA = "https://wa.me/919129237566?text=Hi%20Artist%20Bridge%2C%20I%20would%20like%20a%20quote%20for%20an%20event."
 esc = lambda s: html.escape(str(s), quote=True)
 
 posts = json.load(open(os.path.join(ROOT, "posts.json"), encoding="utf8"))
@@ -35,7 +35,7 @@ def head(title, desc, canon, og_type="website", extra="", ld=None, css=""):
      f'<title>{t}</title>\n<meta name="description" content="{d}">\n'
      '<meta name="theme-color" content="#07050F">\n'
      f'<link rel="canonical" href="{canon}">\n' + HEAD_ICONS +
-     f'<meta property="og:type" content="{og_type}">\n<meta property="og:site_name" content="Artisans of Sound">\n'
+     f'<meta property="og:type" content="{og_type}">\n<meta property="og:site_name" content="Artist Bridge">\n'
      f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
      f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITE}/img/og.jpg">\n'
      '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
@@ -49,15 +49,15 @@ def head(title, desc, canon, og_type="website", extra="", ld=None, css=""):
 
 def header(active='updates'):
     return ('<header class="top">\n  <div class="in">\n    <nav class="nav" aria-label="Main">\n'
-     '      <a href="/"><img src="/img/logo-dark.png" alt="Artisans of Sound"></a>\n'
+     '      <a href="/"><img src="/img/logo-dark.png" alt="Artist Bridge"></a>\n'
      '      <ul id="mmenu"><li class="navdd"><button type="button" class="navddb' + (' on' if active == 'artists' else '') + '" aria-expanded="false" aria-haspopup="true" aria-controls="navddm">Artists<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="navddm" id="navddm" hidden><a href="/top-artists.html">Top artists</a><a href="/events.html">Book for any event</a><a href="/categories.html">Artist categories</a><a href="/artists/">All artists</a></div></li>'
      '<li><a href="/about.html">About</a></li><li><a href="/updates.html"' + (' aria-current="page"' if active == 'updates' else '') + '>Updates</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/join.html">Join us</a></li></ul>\n'
      '      <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mmenu">Menu</button>\n'
      '      <a class="dark-pill" href="/#enquiry">Book an act</a>\n    </nav>\n  </div>\n</header>\n')
 
-FOOTER = ('<footer>\n  <div class="in foot">\n    <img src="/img/logo-dark.png" alt="Artisans of Sound">\n'
+FOOTER = ('<footer>\n  <div class="in foot">\n    <img src="/img/logo-dark.png" alt="Artist Bridge">\n'
  '    <nav aria-label="Footer"><a href="/categories.html">Artists</a><a href="/about.html">About</a><a href="/updates.html">Updates</a><a href="/terms.html">Terms</a><a href="/book/">Book by category</a><a href="/occasions/">Book by event</a><a href="/top/">Top lists</a><a href="/corporate/">Corporate</a><a href="/hotels/">Hotels</a><a href="/weddings/">Weddings</a><a href="/for-planners/">For planners</a><a href="/destination-events/">Destination</a><a href="/#enquiry">Enquire</a></nav>\n'
- '    <p>Artisans of Sound, Delhi, Lucknow. Artist management and live events.</p>\n    <p class="fdisc" style="flex:0 0 100%;max-width:62em;margin:0;font-size:12.5px;line-height:1.55;color:var(--ink2,#5B5B61)">Artisans of Sound does not manage or represent the celebrity and third-party artists named on this site, and a listing does not imply endorsement by or affiliation with the artist or their management. All names, images and trademarks belong to their owners. <a href="/terms.html#third-party-artists" style="color:inherit;text-underline-offset:3px">Read the full notice</a>.</p>\n  </div>\n</footer>\n<script src="/search.js" defer></script>\n<script src="/analytics.js" defer></script>\n')
+ '    <p>Artist Bridge, Delhi, Lucknow. Artist management and live events.</p>\n    <p class="fdisc" style="flex:0 0 100%;max-width:62em;margin:0;font-size:12.5px;line-height:1.55;color:var(--ink2,#5B5B61)">Artist Bridge does not manage or represent the celebrity and third-party artists named on this site, and a listing does not imply endorsement by or affiliation with the artist or their management. All names, images and trademarks belong to their owners. <a href="/terms.html#third-party-artists" style="color:inherit;text-underline-offset:3px">Read the full notice</a>.</p>\n  </div>\n</footer>\n<script src="/search.js" defer></script>\n<script src="/analytics.js" defer></script>\n')
 
 def url(p): return f"{SITE}/updates/{p['slug']}/"
 
@@ -70,7 +70,7 @@ def card(p, extra=""):
 def build_post(p):
     canon = url(p)
     mins = max(2, round(words(p["body"]) / 200))
-    org = {"@type": "Organization", "name": "Artisans of Sound", "url": SITE + "/",
+    org = {"@type": "Organization", "name": "Artist Bridge", "url": SITE + "/",
            "logo": {"@type": "ImageObject", "url": SITE + "/img/logo-dark.png"}}
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": p["title"], "description": p["intro"], "image": SITE + "/img/og.jpg",
@@ -87,7 +87,7 @@ def build_post(p):
     share = "https://wa.me/?text=" + __import__("urllib.parse").parse.quote(p["title"] + " " + canon)
     faq = "<h2>Frequently asked questions</h2>" + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in p["faq"])
     alt = (f'<a class="ghost-pill" href="/{esc(p["alt"][1])}">{esc(p["alt"][0])}</a>' if p.get("alt") else "")
-    body = (head(f'{p["title"]} | Artisans of Sound', p["intro"], canon, "article", extra, ld) + header() +
+    body = (head(f'{p["title"]} | Artist Bridge', p["intro"], canon, "article", extra, ld) + header() +
      '<main class="in page uwrap ispost">\n  <article id="uPost">\n'
      f'    <nav class="ucrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/updates.html">Updates</a><span>/</span><span>{esc(p["title"])}</span></nav>\n'
      f'    <p class="kicker">{esc(p["cat"])}</p>\n    <h1 class="uh">{esc(p["title"])}</h1>\n'
@@ -108,9 +108,9 @@ def build_post(p):
 # ---------- list page ----------
 def build_list():
     cats = ["All"] + list(dict.fromkeys(p["cat"] for p in posts))
-    desc = "Guides on booking wedding bands, singers, DJs and celebrity acts in India, from the Artisans of Sound team."
+    desc = "Guides on booking wedding bands, singers, DJs and celebrity acts in India, from the Artist Bridge team."
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "name": "Artisans of Sound Updates", "url": SITE + "/updates.html", "description": desc},
+        {"@type": "CollectionPage", "name": "Artist Bridge Updates", "url": SITE + "/updates.html", "description": desc},
         {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": url(p), "name": p["title"]} for i, p in enumerate(posts)]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -122,7 +122,7 @@ def build_list():
       'f.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.getAttribute("data-c");'
       '[].forEach.call(f.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});'
       '[].forEach.call(document.querySelectorAll("#uGrid .ucard"),function(a){a.hidden=!(c==="All"||a.getAttribute("data-c")===c)})});})();</script>\n')
-    body = (head("Booking guides and updates | Artisans of Sound", desc, SITE + "/updates.html", "website", "", ld) + header() +
+    body = (head("Booking guides and updates | Artist Bridge", desc, SITE + "/updates.html", "website", "", ld) + header() +
      '<main class="in page uwrap">\n  <div id="uList">\n    <h1 class="sr">Updates: guides to booking bands, singers and DJs</h1>\n    <p class="kicker">Latest updates</p>\n'
      '    <div class="ufil" id="uFil" role="group" aria-label="Filter updates">' +
      "".join(f'<button type="button" class="uf" aria-pressed="{"true" if c=="All" else "false"}" data-c="{esc(c)}">{esc(c)}</button>' for c in cats) + '</div>\n'

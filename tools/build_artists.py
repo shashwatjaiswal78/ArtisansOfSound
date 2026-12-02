@@ -112,7 +112,7 @@ def page(a, acts, reg):
     celeb = "celeb" in a["f"] or "standup" in a["f"]   # well-known names: no showreel section, their videos are all over the web
     canon = f"{SITE}/artists/{a['slug']}/"
     ph = phrase(lab)
-    title = f"Book {n} ({ph}) {'in ' + a['city'] if a['city'] != 'Pan-India' else 'in India'} | Artisans of Sound"
+    title = f"Book {n} ({ph}) {'in ' + a['city'] if a['city'] != 'Pan-India' else 'in India'} | Artist Bridge"
     occ_names = [OCC[o] for o in a["occ"] if o in OCC]
     for k in (4, 3, 2, 1, 0):
         top_occ = ", ".join(occ_names[:k])
@@ -123,9 +123,9 @@ def page(a, acts, reg):
         if first:
             first = first.split(". ")[0].rstrip(".") + "."
             desc = first if len(first) <= 130 else first[:127].rsplit(" ", 1)[0] + "..."
-            desc = (desc + " Book through Artisans of Sound.")
+            desc = (desc + " Book through Artist Bridge.")
             if len(desc) > 160: desc = desc[:157].rsplit(" ", 1)[0] + "..."
-    msg = f"Hi Artisans of Sound, I would like to check availability of {a['name']} for my event."
+    msg = f"Hi Artist Bridge, I would like to check availability of {a['name']} for my event."
     wa = "https://wa.me/919129237566?text=" + __import__("urllib.parse").parse.quote(msg)
     dims = img_dims(a["photo"]) if a["photo"] else None
     # ---- about text: real bio if present, else a short factual summary built from roster data
@@ -136,8 +136,8 @@ def page(a, acts, reg):
         based = f"is based in {a['city']} and " if a["city"] != "Pan-India" else "is "
         tg = a["tag"]
         tag_s = (f" Seen on {tg}." if "idol" in tg.lower() else f" Known as {'an' if tg[:1].lower() in 'aeiou' else 'a'} {tg[:1].lower() + tg[1:] if not tg[:2].isupper() else tg}." if tg else "")
-        paras = [f"{n} ({ph}) {based}available to book across India through Artisans of Sound." + tag_s + (f" {a['par']}." if a["par"] else ""),
-                 ("Artisans of Sound handles the whole booking: we check availability for your date, " + ("" if celeb else "send videos and ") + "give you one clear quote within 24 hours, "
+        paras = [f"{n} ({ph}) {based}available to book across India through Artist Bridge." + tag_s + (f" {a['par']}." if a["par"] else ""),
+                 ("Artist Bridge handles the whole booking: we check availability for your date, " + ("" if celeb else "send videos and ") + "give you one clear quote within 24 hours, "
                   "with a replacement act arranged if anyone drops out.")]
         facts = []; why = []
     # every artist text ends with the booking line; the third-party notice follows it in the same paragraph
@@ -159,7 +159,7 @@ def page(a, acts, reg):
                 '</div><div class="astage" id="astage"></div></section>')
     else:
         vids = (f'<section class="asec"><h2>Videos</h2><p>Videos of {esc(n)} are shared on request.</p>'
-                f'<a class="ghost-pill" href="{esc("https://wa.me/919129237566?text=" + __import__("urllib.parse").parse.quote("Hi Artisans of Sound, please send videos of " + a["name"] + "."))}" target="_blank" rel="noopener">Ask for videos on WhatsApp</a></section>')
+                f'<a class="ghost-pill" href="{esc("https://wa.me/919129237566?text=" + __import__("urllib.parse").parse.quote("Hi Artist Bridge, please send videos of " + a["name"] + "."))}" target="_blank" rel="noopener">Ask for videos on WhatsApp</a></section>')
     def occ_li(o):
         t = esc(OCC[o]); return f'<li><a href="/occasions/{reg["occ"][o]}/">{t}</a></li>' if o in reg["occ"] else f"<li>{t}</li>"
     occ_html = ('<section class="asec"><h2>Suited to</h2><ul class="achips">' + "".join(occ_li(o) for o in a["occ"] if o in OCC) + '</ul></section>') if occ_names else ""
@@ -175,15 +175,15 @@ def page(a, acts, reg):
     if a["city"] != "Pan-India": about["homeLocation"] = {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": a["city"], "addressCountry": "IN"}}
     gen = [GEN[g] for g in a["gen"] if g in GEN]
     if gen: about["knowsAbout"] = gen
-    org = {"@type": "Organization", "name": "Artisans of Sound", "url": SITE + "/"}
+    org = {"@type": "Organization", "name": "Artist Bridge", "url": SITE + "/"}
     service = {"@type": "Service", "@id": canon + "#booking", "name": f"Book {n} for your event", "serviceType": a["fmt_label"],
-               "description": f"Booking of {n} ({ph}) through Artisans of Sound, with availability checked for your date and one clear quote within 24 hours.",
+               "description": f"Booking of {n} ({ph}) through Artist Bridge, with availability checked for your date and one clear quote within 24 hours.",
                "provider": org, "areaServed": {"@type": "Country", "name": "India"}, "url": canon}
     if dims: service["image"] = f"{SITE}/{a['photo']}"
     if occ_names: service["audience"] = {"@type": "Audience", "audienceType": ", ".join(occ_names[:6])}
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "ProfilePage", "name": title, "url": canon, "description": desc, "mainEntity": {"@id": canon + "#artist"}, "inLanguage": "en-IN",
-         "isPartOf": {"@type": "WebSite", "name": "Artisans of Sound", "url": SITE + "/"}},
+         "isPartOf": {"@type": "WebSite", "name": "Artist Bridge", "url": SITE + "/"}},
         about, service,
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -220,7 +220,7 @@ DISCLAIMER = ""
 # artist pages already carry the notice in the bio, so their footer leaves out the short one
 FOOTER_NO_NOTE = re.sub(r'\s*<p class="fdisc".*?</p>', '', U.FOOTER, flags=re.S)
 
-THIRD_PARTY = ("Artisans of Sound does not manage or represent the celebrity and third-party artists named on this site, and a listing does not imply endorsement by or affiliation with the artist or their management. All names, images and trademarks belong to their owners.")
+THIRD_PARTY = ("Artist Bridge does not manage or represent the celebrity and third-party artists named on this site, and a listing does not imply endorsement by or affiliation with the artist or their management. All names, images and trademarks belong to their owners.")
 
 PLAYER = r'''<script>(function(){var s=document.getElementById("astage");if(!s)return;
 function emb(u){var m;
@@ -236,7 +236,7 @@ s.textContent="";var f=document.createElement("iframe");f.src=src;f.allow="autop
 def directory(acts, reg):
     groups = {}
     for a in acts: groups.setdefault(a["fmt_label"], []).append(a)
-    desc = "Browse every live band, singer, DJ, anchor and special act on the Artisans of Sound roster, grouped by category."
+    desc = "Browse every live band, singer, DJ, anchor and special act on the Artist Bridge roster, grouped by category."
     canon = SITE + "/artists/"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": "All artists by category", "url": canon, "description": desc},
@@ -249,7 +249,7 @@ def directory(acts, reg):
                  "".join(f'<li><a href="/artists/{a["slug"]}/">{esc(a["base"])}</a> <span>{esc(a["city"])}</span></li>' for a in sorted(groups[g], key=lambda x: x["base"].lower())) + '</ul></section>')
     browse = ('<section class="asec"><h2>Browse by</h2><p><a href="/book/">All categories</a> &middot; <a href="/occasions/">All occasions</a> &middot; <a href="/top/">Top lists</a></p></section>')
     jump = " ".join(f'<a href="#{slugify(g)}">{esc(g)}</a>' for g in sorted(groups, key=str.lower))
-    body = (U.head("All artists by category | Artisans of Sound", desc, canon, "website", "", ld, '<link rel="stylesheet" href="/artists.css">\n') + U.header("artists") +
+    body = (U.head("All artists by category | Artist Bridge", desc, canon, "website", "", ld, '<link rel="stylesheet" href="/artists.css">\n') + U.header("artists") +
       '<main class="in page uwrap">\n  <div class="apage">\n'
       '    <nav class="ucrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Artists</span></nav>\n'
       f'    <p class="kicker">{len(acts)} acts</p>\n    <h1 class="uh">All artists by category</h1>\n'

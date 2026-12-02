@@ -200,9 +200,9 @@ def fn_url(slug): return f"/weddings/{slug}/"
 def func_page(f, acts):
     slug, grp, name, occ, intro, tip, types, ask = f
     url = SITE + fn_url(slug)
-    w = B.wa(f"Hi Artisans of Sound, I am looking for entertainment for a {name.lower()}.")
+    w = B.wa(f"Hi Artist Bridge, I am looking for entertainment for a {name.lower()}.")
     enq = "/?for=wedding#enquiry"
-    title = f"{name}: Artists and Entertainment | Artisans of Sound"
+    title = f"{name}: Artists and Entertainment | Artist Bridge"
     desc = B.trim(f"Artists and entertainment for a {name.lower()}: {', '.join(t[0].lower() for t in types[:3])} and more, with videos and one clear quote in 24 hours.", 160)
     body = (f'    <p class="kicker">Wedding functions</p>\n    <h1 class="uh">{esc(name)}</h1>\n    <p class="alead">{esc(intro)}</p>\n'
             f'    <div class="ask"><a class="dark-pill" href="{esc(w)}" target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="ghost-pill" href="{enq}">Send an enquiry</a></div>\n' + X.CSS)
@@ -234,12 +234,12 @@ def func_page(f, acts):
     body += (f'    <div class="ucta"><h2>Planning a {esc(name.lower())}?</h2><p>Tell us the date, city and venue. We reply with options and one clear quote within 24 hours.</p><div class="ask">'
              f'<a class="dark-pill" href="{enq}">Send an enquiry</a><a class="ghost-pill" href="{esc(w)}" target="_blank" rel="noopener">Message us on WhatsApp</a></div></div>\n')
     mine = fmt_acts(acts, shown[0])[:6] if shown else []
-    B.write(["weddings", slug], B.shell(url, title, desc, [("Home", "/"), ("Weddings", "/weddings/"), (name, fn_url(slug))], body, mine, faq, f"Hi Artisans of Sound, I am looking for entertainment for a {name.lower()}."))
+    B.write(["weddings", slug], B.shell(url, title, desc, [("Home", "/"), ("Weddings", "/weddings/"), (name, fn_url(slug))], body, mine, faq, f"Hi Artist Bridge, I am looking for entertainment for a {name.lower()}."))
     return url
 
 def hub_page(acts):
     url = SITE + "/weddings/"
-    w = B.wa("Hi Artisans of Sound, I am planning a wedding and would like entertainment options.")
+    w = B.wa("Hi Artist Bridge, I am planning a wedding and would like entertainment options.")
     enq = "/?for=wedding#enquiry"
     used = set(PHOTOS.values())   # chosen pictures are reserved so no other tile picks the same photo
     def photo(f):
@@ -253,7 +253,7 @@ def hub_page(acts):
                 used.add(a["photo"]); return a["photo"]
         k = next((k for _, k in f[6] if k), "bollylive")
         return L["formats"][k].get("photo")
-    title = "Wedding Entertainment by Function: Sangeet, Mehendi, Haldi, Baraat and More | Artisans of Sound"
+    title = "Wedding Entertainment by Function: Sangeet, Mehendi, Haldi, Baraat and More | Artist Bridge"
     desc = "Find artists for every wedding function: engagement, mehendi, haldi, sangeet, cocktail, baraat, pheras, reception and more, with videos and one quote in 24 hours."
     body = ('    <p class="kicker">Weddings</p>\n    <h1 class="uh">Entertainment for every wedding function</h1>\n'
             '    <p class="alead">An Indian wedding is many events, and each one calls for different music. Pick the function you are planning to see the kinds of acts that suit it, and the artists you can book.</p>\n'
@@ -272,7 +272,7 @@ def hub_page(acts):
     body += B.faq_block(faq)
     body += (f'    <div class="ucta"><h2>Planning a wedding?</h2><p>Tell us the functions, dates and city. We reply with options and one clear quote within 24 hours.</p><div class="ask">'
              f'<a class="dark-pill" href="{enq}">Send an enquiry</a><a class="ghost-pill" href="{esc(w)}" target="_blank" rel="noopener">Message us on WhatsApp</a></div></div>\n')
-    B.write(["weddings"], B.shell(url, title, desc, [("Home", "/"), ("Weddings", "/weddings/")], body, None, faq, "Hi Artisans of Sound, I am planning a wedding."))
+    B.write(["weddings"], B.shell(url, title, desc, [("Home", "/"), ("Weddings", "/weddings/")], body, None, faq, "Hi Artist Bridge, I am planning a wedding."))
     return url
 
 # /wedding/ can show line icons ("icons") or one photo per city ("photos"). Photos live in img/city/photo-<slug>.webp (portrait 4:5);
@@ -307,7 +307,7 @@ def cities_hub():
     """/wedding/ (wedding artists by city): one card per city with a line icon of its best-known monument. Written after
     build_landing, so it replaces the plain list page build_landing makes at the same address. The address is already in the sitemap."""
     W = L["wedding"]["cities"]
-    w = B.wa("Hi Artisans of Sound, I am planning a wedding and would like entertainment options.")
+    w = B.wa("Hi Artist Bridge, I am planning a wedding and would like entertainment options.")
     items = [(f"/wedding/{d['slug']}/", c, CITY_TAG[c], d["slug"]) for c, d in W.items()]   # the order of the cities in tools/landing.json
     intro = "Find wedding DJs, live bands, singers and anchors for your city. Pick a city to see the acts and get a quote."
     body = (f'    <p class="kicker">{len(items)} cities</p>\n    <h1 class="uh">Wedding artists by city</h1>\n    <p class="alead">{esc(intro)}</p>\n'
@@ -316,7 +316,7 @@ def cities_hub():
                         "icons": lambda: ICON_CSS + icon_cards(items)}[CITY_STYLE])() + "\n" +
             B.sec("More for your wedding", B.links([("/weddings/", "Wedding entertainment by function"), ("/destination-events/", "Destination weddings"), ("/for-planners/", "For wedding planners and agencies")])) +
             B.cta(w, B.CTA))
-    B.write(["wedding"], B.shell(SITE + "/wedding/", "Wedding DJs, bands, singers and anchors by city | Artisans of Sound", intro, [("Home", "/"), ("Weddings", "/wedding/")], body))
+    B.write(["wedding"], B.shell(SITE + "/wedding/", "Wedding DJs, bands, singers and anchors by city | Artist Bridge", intro, [("Home", "/"), ("Weddings", "/wedding/")], body))
 
 def build(acts, reg):
     shutil.rmtree(os.path.join(U.ROOT, "weddings"), ignore_errors=True)

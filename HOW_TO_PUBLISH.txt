@@ -1,4 +1,4 @@
-ARTISANS OF SOUND WEBSITE: HOW TO PUBLISH ON www.artisansofsound.in
+ARTIST BRIDGE WEBSITE: HOW TO PUBLISH ON www.artisansofsound.in
 
 This folder is the complete site. Upload it as it is. Open index.html first.
 
