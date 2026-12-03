@@ -914,7 +914,9 @@ button.rshow{font-family:inherit;background:transparent;cursor:pointer}
 .contact{list-style:none;margin:28px 0 0;padding:0;font-size:17px}
 .contact li{padding:11px 0;border-top:1px solid rgba(255,255,255,.16)}
 .contact li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
-.contact span{display:inline-block;width:92px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A8A8AF}
+.contact li{display:flex;align-items:center;gap:18px}
+.contact li a{min-width:0;overflow-wrap:anywhere}
+.contact span{display:flex;flex:0 0 22px;color:#A8A8AF}
 form{display:grid;gap:14px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A8A8AF;margin:0 0 7px}
@@ -1211,9 +1213,9 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
           <h2>Tell us the date and the room</h2>
           <p class="sub">Fill this in and it opens a message on WhatsApp with the details already written out, or copy it as an email. We come back with a shortlist and a quote within 24 hours.</p>
           <ul class="contact">
-            <li><span>Phone</span><a href="tel:+919129237566">+91 91292 37566</a></li>
-            <li><span>Email</span><a href="mailto:artistbridge.in@gmail.com">artistbridge.in@gmail.com</a></li>
-            <li><span>Instagram</span><a href="https://instagram.com/artistbridge.in" target="_blank" rel="noopener">@artistbridge.in</a></li>
+            <li><span role="img" aria-label="Phone" title="Phone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><a href="tel:+919129237566">+91 91292 37566</a></li>
+            <li><span role="img" aria-label="Email" title="Email"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg></span><a href="mailto:artistbridge.in@gmail.com">artistbridge.in@gmail.com</a></li>
+            <li><span role="img" aria-label="Instagram" title="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span><a href="https://instagram.com/artistbridge.in" target="_blank" rel="noopener">@artistbridge.in</a></li>
           </ul>
         </div>
         <form id="enqForm" novalidate>
