@@ -43,3 +43,6 @@ New pages written by hand need `<script src="/fab.js" defer></script>` next to t
 
 ## Footer
 Layout styles are in `footer.css`. The footer markup is repeated in each hand-written page and in `FOOTER` in `tools/build_updates.py`; change all of them together.
+
+## Cities we serve
+`/cities-we-serve/` is linked from the footer only. Edit the `CITIES` list in `tools/build_serve.py`; it does not create city pages or change the wedding city list.

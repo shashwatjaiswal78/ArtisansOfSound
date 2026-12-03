@@ -61,7 +61,7 @@ FOOTER = (
     '  <div class="in foot sfoot">\n'
     '    <div class="sf-brand"><img src="/img/ab-lockup-dark.png" alt="Artist Bridge"><p>Artist Bridge, Delhi, Lucknow. Artist management and live events.</p></div>\n'
     '    <nav class="sf-cols" aria-label="Footer">\n'
-    '      <div><p class="sf-h">Company</p><a href="/categories.html">Artists</a><a href="/about.html">About</a><a href="/updates.html">Updates</a><a href="/terms.html">Terms</a></div>\n'
+    '      <div><p class="sf-h">Company</p><a href="/categories.html">Artists</a><a href="/about.html">About</a><a href="/updates.html">Updates</a><a href="/terms.html">Terms</a><a href="/cities-we-serve/">Cities we serve</a></div>\n'
     '      <div><p class="sf-h">Book</p><a href="/book/">Book by category</a><a href="/occasions/">Book by event</a><a href="/top/">Top lists</a><a href="/#enquiry">Enquire</a></div>\n'
     '      <div><p class="sf-h">Events</p><a href="/weddings/">Weddings</a><a href="/corporate/">Corporate</a><a href="/hotels/">Hotels</a><a href="/destination-events/">Destination</a><a href="/for-planners/">For planners</a></div>\n'
     '    </nav>\n'
