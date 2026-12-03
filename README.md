@@ -40,3 +40,6 @@ New pages written by hand need `<script src="/search.js" defer></script>` before
 ## Floating WhatsApp and call buttons
 `fab.js` adds a round WhatsApp button to every page, and a call button as well on the homepage only. Change the phone number, message or look there.
 New pages written by hand need `<script src="/fab.js" defer></script>` next to the `analytics.js` tag.
+
+## Footer
+Layout styles are in `footer.css`. The footer markup is repeated in each hand-written page and in `FOOTER` in `tools/build_updates.py`; change all of them together.
