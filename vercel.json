@@ -70,6 +70,11 @@
       "permanent": true
     },
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/corporate/conferences-summits/",
       "destination": "/corporate/conferences-summits-business-events/",
       "permanent": false
