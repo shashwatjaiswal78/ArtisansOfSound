@@ -193,9 +193,9 @@ def page(a, acts, reg):
     extra = ""
     h = U.head(title, desc, canon, "profile", extra, ld, css)
     if dims:  # use the act's own photo for social sharing
-        h = h.replace(f'{SITE}/img/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">',
+        h = h.replace(f'{SITE}/img/ab-og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">',
                       f'{SITE}/{a["photo"]}">\n<meta property="og:image:width" content="{dims[0]}">\n<meta property="og:image:height" content="{dims[1]}">', 1)
-        h = h.replace(f'<meta name="twitter:image" content="{SITE}/img/og.jpg">', f'<meta name="twitter:image" content="{SITE}/{a["photo"]}">')
+        h = h.replace(f'<meta name="twitter:image" content="{SITE}/img/ab-og.jpg">', f'<meta name="twitter:image" content="{SITE}/{a["photo"]}">')
     body = (h + U.header("artists") +
       '<main class="in page uwrap">\n  <article class="apage">\n'
       f'    <nav class="ucrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/artists/">Artists</a><span>/</span><span>{esc(n)}</span></nav>\n'
