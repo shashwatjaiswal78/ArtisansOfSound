@@ -37,25 +37,25 @@ def head(title, desc, canon, og_type="website", extra="", ld=None, css=""):
      f'<link rel="canonical" href="{canon}">\n' + HEAD_ICONS +
      f'<meta property="og:type" content="{og_type}">\n<meta property="og:site_name" content="Artist Bridge">\n'
      f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
-     f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITE}/img/ab-og.jpg">\n'
+     f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITE}/img/ab-share.jpg">\n'
      '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
      + extra +
      '<meta name="twitter:card" content="summary_large_image">\n'
      f'<meta name="twitter:title" content="{t}">\n<meta name="twitter:description" content="{d}">\n'
-     f'<meta name="twitter:image" content="{SITE}/img/ab-og.jpg">\n' + FONTS + css)
+     f'<meta name="twitter:image" content="{SITE}/img/ab-share.jpg">\n' + FONTS + css)
     if ld:
         out += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
     return out + '</head><body>\n'
 
 def header(active='updates'):
     return ('<header class="top">\n  <div class="in">\n    <nav class="nav" aria-label="Main">\n'
-     '      <a href="/"><img src="/img/ab-logo-dark.png" alt="Artist Bridge"></a>\n'
+     '      <a href="/"><img src="/img/ab-lockup-dark.png" alt="Artist Bridge"></a>\n'
      '      <ul id="mmenu"><li class="navdd"><button type="button" class="navddb' + (' on' if active == 'artists' else '') + '" aria-expanded="false" aria-haspopup="true" aria-controls="navddm">Artists<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="navddm" id="navddm" hidden><a href="/top-artists.html">Top artists</a><a href="/events.html">Book for any event</a><a href="/categories.html">Artist categories</a><a href="/artists/">All artists</a></div></li>'
      '<li><a href="/about.html">About</a></li><li><a href="/updates.html"' + (' aria-current="page"' if active == 'updates' else '') + '>Updates</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/join.html">Join us</a></li></ul>\n'
      '      <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mmenu">Menu</button>\n'
      '      <a class="dark-pill" href="/#enquiry">Book an act</a>\n    </nav>\n  </div>\n</header>\n')
 
-FOOTER = ('<footer>\n  <div class="in foot">\n    <img src="/img/ab-logo-dark.png" alt="Artist Bridge">\n'
+FOOTER = ('<footer>\n  <div class="in foot">\n    <img src="/img/ab-lockup-dark.png" alt="Artist Bridge">\n'
  '    <nav aria-label="Footer"><a href="/categories.html">Artists</a><a href="/about.html">About</a><a href="/updates.html">Updates</a><a href="/terms.html">Terms</a><a href="/book/">Book by category</a><a href="/occasions/">Book by event</a><a href="/top/">Top lists</a><a href="/corporate/">Corporate</a><a href="/hotels/">Hotels</a><a href="/weddings/">Weddings</a><a href="/for-planners/">For planners</a><a href="/destination-events/">Destination</a><a href="/#enquiry">Enquire</a></nav>\n'
  '    <p>Artist Bridge, Delhi, Lucknow. Artist management and live events.</p>\n    <p class="fdisc" style="flex:0 0 100%;max-width:62em;margin:0;font-size:12.5px;line-height:1.55;color:var(--ink2,#5B5B61)">Artist Bridge does not manage or represent the celebrity and third-party artists named on this site, and a listing does not imply endorsement by or affiliation with the artist or their management. All names, images and trademarks belong to their owners. <a href="/terms.html#third-party-artists" style="color:inherit;text-underline-offset:3px">Read the full notice</a>.</p>\n  </div>\n</footer>\n<script src="/search.js" defer></script>\n<script src="/fab.js" defer></script>\n<script src="/analytics.js" defer></script>\n')
 
@@ -71,9 +71,9 @@ def build_post(p):
     canon = url(p)
     mins = max(2, round(words(p["body"]) / 200))
     org = {"@type": "Organization", "name": "Artist Bridge", "url": SITE + "/",
-           "logo": {"@type": "ImageObject", "url": SITE + "/img/ab-logo-dark.png"}}
+           "logo": {"@type": "ImageObject", "url": SITE + "/img/ab-lockup-dark.png"}}
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Article", "headline": p["title"], "description": p["intro"], "image": SITE + "/img/ab-og.jpg",
+        {"@type": "Article", "headline": p["title"], "description": p["intro"], "image": SITE + "/img/ab-share.jpg",
          "datePublished": iso(p["date"]), "dateModified": iso(p["date"]), "articleSection": p["cat"],
          "mainEntityOfPage": canon, "author": org, "publisher": org, "inLanguage": "en-IN"},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
