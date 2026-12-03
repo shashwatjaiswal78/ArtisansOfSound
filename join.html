@@ -99,6 +99,19 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line)}
 .jhero .lede span{display:block;text-wrap:balance}
 @media (max-width:700px){.jhero .lede span{display:inline}}
 @media (max-width:900px){.jv{grid-template-columns:minmax(0,1fr)}}
+/* narrow phones: a shorter logo and a one-line "Book an act" so the header fits on one row */
+@media (max-width:520px){
+  .nav{gap:8px}
+  .nav img{height:40px;flex-shrink:0}
+  .nav>a:first-child{flex:0 0 auto}
+  .nav .dark-pill,.nav .pill{white-space:nowrap;padding:8px 14px;font-size:13px}
+  .nav .mbtn,.bar .mbtn{padding:7px 12px;font-size:13px;white-space:nowrap}
+}
+@media (max-width:350px){
+  .nav img{height:30px}
+  .nav .dark-pill,.nav .pill{padding:8px 12px}
+  .nav .mbtn,.bar .mbtn{padding:7px 10px}
+}
 </style>
 <style>
 .navdd{position:relative}

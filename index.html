@@ -764,6 +764,19 @@ button.rshow{font-family:inherit;background:transparent;cursor:pointer}
   .bar.open .nav ul{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:rgba(9,6,18,.96);border-bottom:1px solid rgba(255,255,255,.13);padding:8px max(24px,env(safe-area-inset-left,0px)) 14px}
   .bar.open .nav ul a{display:block;padding:12px 0;font-size:17px}
 }
+/* narrow phones: a shorter logo and a one-line "Book an act" so the header fits on one row */
+@media (max-width:520px){
+  .nav{gap:8px}
+  .nav img{height:40px;flex-shrink:0}
+  .nav>a:first-child{flex:0 0 auto}
+  .nav .dark-pill,.nav .pill{white-space:nowrap;padding:8px 14px;font-size:13px}
+  .nav .mbtn,.bar .mbtn{padding:7px 12px;font-size:13px;white-space:nowrap}
+}
+@media (max-width:350px){
+  .nav img{height:30px}
+  .nav .dark-pill,.nav .pill{padding:8px 12px}
+  .nav .mbtn,.bar .mbtn{padding:7px 10px}
+}
 .rall{text-align:right}
 
 /* Why choose us: reversed colours. The old text grey is now the background, the old paper colour is the text */
