@@ -113,6 +113,7 @@ main.page.uwrap{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(48px,6vw,8
 .c-Weddings{--a1:rgba(233,190,90,.5);--a2:rgba(142,115,255,.45)}
 .c-Events{--a1:rgba(110,230,255,.38);--a2:rgba(142,115,255,.5)}
 .c-Management{--a1:rgba(233,190,90,.4);--a2:rgba(90,120,170,.5)}
+.c-Corporate{--a1:rgba(90,120,170,.5);--a2:rgba(233,190,90,.4)}
 .ucb{display:flex;flex-direction:column;gap:10px;min-width:0}
 .ucb h3{font-size:clamp(20px,1.7vw,26px);line-height:1.05;text-wrap:balance}
 .ucb time{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
