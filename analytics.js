@@ -1,32 +1,28 @@
 /* Google Analytics 4 and Google Tag Manager for artistbridge.in. Loaded on every page with <script src="/analytics.js" defer>.
-   Google Analytics sends page views plus these events:
+   The Tag Manager container (GTM-59786ZPG) holds the Google tag for property G-P7P2M3JD8V and sends page views.
+   This file adds these events to the same property:
      whatsapp_click  any link to wa.me (floating button, artist "Book", "Ask for videos" ...)
      phone_click     tel: links
      email_click     mailto: links
      select_segment  the homepage enquiry form: wedding | corporate | hotel | other
      generate_lead   the homepage enquiry form: method = whatsapp | email_copy, segment
-   No names, phone numbers or message text are ever sent. */
+   These events never include names, phone numbers or message text. */
 (function () {
-  var ID = 'G-M2K3BLQHZZ';
-  if (!ID || window.__aosGA) return;
+  var ID = 'G-P7P2M3JD8V';
+  if (window.__aosGA) return;
   window.__aosGA = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
-  gtag('js', new Date());
-  gtag('config', ID);
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-  document.head.appendChild(s);
 
   // Google Tag Manager. The 'gtm.js' event is what fires the container's "All Pages" tags.
+  // Do not also load gtag.js for ID here, or page views would be counted twice.
   window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
   var g = document.createElement('script');
   g.async = true;
   g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-59786ZPG';
   document.head.appendChild(g);
 
-  function ev(name, params) { try { gtag('event', name, params || {}); } catch (e) {} }
+  function ev(name, params) { params = params || {}; params.send_to = ID; try { gtag('event', name, params); } catch (e) {} }
   function label(a) { return ((a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim()).slice(0, 80); }
 
   document.addEventListener('click', function (e) {
