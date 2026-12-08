@@ -59,7 +59,7 @@ FOOTER = (
     '<link rel="stylesheet" href="/footer.css">\n'
     '<footer>\n'
     '  <div class="in foot sfoot">\n'
-    '    <div class="sf-brand"><img src="/img/ab-lockup-dark.png" alt="Artist Bridge"><p>Artist Bridge - Artist Management, Live Acts &amp; Entertainment for Weddings, Corporate Events, Hotels &amp; Hospitality, Special Occasions &amp; Celebrations.<br>Location: Pan India.<br>Office: Delhi, Lucknow.</p></div>\n'
+    '    <div class="sf-brand"><a class="sf-logo" href="/" aria-label="Artist Bridge home"><img src="/img/ab-lockup-dark.png" alt="Artist Bridge"></a><p>Artist Bridge - Artist Management, Live Acts &amp; Entertainment for Weddings, Corporate Events, Hotels &amp; Hospitality, Special Occasions &amp; Celebrations.<br>Location: Pan India.<br>Office: Delhi, Lucknow.</p></div>\n'
     '    <nav class="sf-cols" aria-label="Footer">\n'
     '      <div><p class="sf-h">Company</p><a href="/categories.html">Artists</a><a href="/about.html">About</a><a href="/updates.html">Updates</a><a href="/terms.html">Terms</a><a href="/cities-we-serve/">Cities we serve</a></div>\n'
     '      <div><p class="sf-h">Book</p><a href="/book/">Book by category</a><a href="/occasions/">Book by event</a><a href="/top/">Top lists</a><a href="/#enquiry">Enquire</a></div>\n'
