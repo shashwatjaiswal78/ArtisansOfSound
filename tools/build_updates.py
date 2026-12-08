@@ -134,7 +134,7 @@ def build_post(p):
 # ---------- list page ----------
 def build_list():
     cats = ["All"] + list(dict.fromkeys(p["cat"] for p in posts))
-    desc = "Guides on booking wedding bands, singers, DJs and celebrity acts in India, from the Artist Bridge team."
+    desc = "Expert guides on booking wedding singers, live bands, DJs and celebrity artists for weddings, corporate events, hotels and celebrations across India."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": "Artist Bridge Updates", "url": SITE + "/updates.html", "description": desc},
         {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": url(p), "name": p["title"]} for i, p in enumerate(posts)]},
@@ -148,8 +148,8 @@ def build_list():
       'f.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.getAttribute("data-c");'
       '[].forEach.call(f.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});'
       '[].forEach.call(document.querySelectorAll("#uGrid .ucard"),function(a){a.hidden=!(c==="All"||a.getAttribute("data-c")===c)})});})();</script>\n')
-    body = (head("Booking guides and updates | Artist Bridge", desc, SITE + "/updates.html", "website", "", ld) + header() +
-     '<main class="in page uwrap">\n  <div id="uList">\n    <h1 class="sr">Updates: guides to booking bands, singers and DJs</h1>\n    <p class="kicker">Latest updates</p>\n'
+    body = (head("Artist Booking Guides & Event Entertainment Ideas | Artist Bridge", desc, SITE + "/updates.html", "website", "", ld) + header() +
+     '<main class="in page uwrap">\n  <div id="uList">\n    <h1 class="sr">Artist Booking Guides, Entertainment Ideas &amp; Expert Advice</h1>\n    <p class="kicker">Latest updates</p>\n'
      '    <div class="ufil" id="uFil" role="group" aria-label="Filter updates">' +
      "".join(f'<button type="button" class="uf" aria-pressed="{"true" if c=="All" else "false"}" data-c="{esc(c)}">{esc(c)}</button>' for c in cats) + '</div>\n'
      '    <div class="ugrid" id="uGrid">' + "".join(card(p) for p in posts) + '</div>\n  </div>\n</main>\n'
