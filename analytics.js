@@ -1,5 +1,5 @@
-/* Google Analytics 4 for artistbridge.in. Loaded on every page with <script src="/analytics.js" defer>.
-   Sends page views plus these events:
+/* Google Analytics 4 and Google Tag Manager for artistbridge.in. Loaded on every page with <script src="/analytics.js" defer>.
+   Google Analytics sends page views plus these events:
      whatsapp_click  any link to wa.me (floating button, artist "Book", "Ask for videos" ...)
      phone_click     tel: links
      email_click     mailto: links
@@ -18,6 +18,13 @@
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   document.head.appendChild(s);
+
+  // Google Tag Manager. The 'gtm.js' event is what fires the container's "All Pages" tags.
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  var g = document.createElement('script');
+  g.async = true;
+  g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-59786ZPG';
+  document.head.appendChild(g);
 
   function ev(name, params) { try { gtag('event', name, params || {}); } catch (e) {} }
   function label(a) { return ((a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim()).slice(0, 80); }
