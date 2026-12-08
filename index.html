@@ -942,6 +942,10 @@ select option{color:#1B1B1D}
 .ferr{display:block;margin-top:6px;font-size:14px;color:#FFB4A9}
 .ferr[hidden]{display:none}
 input[aria-invalid="true"]{border-color:#FFB4A9}
+.row.contactrow{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.phone{display:flex;gap:8px}
+.phone select{flex:0 0 auto;width:auto;max-width:46%;padding-left:10px;padding-right:8px}
+.phone input{flex:1;min-width:0}
 .send{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;align-items:center}
 .send .dark-pill{background:#FFFFFF;color:var(--ink)}
 .send .dark-pill:hover{background:#EDEAE1}
@@ -1276,8 +1280,8 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
             <div><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Name"></div>
             <div><label for="f-date">Event date</label><input id="f-date" name="date" type="date"></div>
           </div>
-          <div class="row">
-            <div><label for="f-phone">Phone or WhatsApp <span style="text-transform:none;letter-spacing:0">(required)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your mobile number" required aria-describedby="e-phone"><span class="ferr" id="e-phone" role="alert" hidden></span></div>
+          <div class="row contactrow">
+            <div><label for="f-phone">Phone or WhatsApp <span style="text-transform:none;letter-spacing:0">(required)</span></label><div class="phone"><select id="f-code" name="code" aria-label="Country code" autocomplete="tel-country-code"><option value="+91" data-min="10" data-max="10">IN +91</option><option value="+971" data-min="8" data-max="9">UAE +971</option><option value="+1" data-min="10" data-max="10">US/CA +1</option><option value="+44" data-min="9" data-max="10">UK +44</option><option value="+61" data-min="9" data-max="9">AUS +61</option><option value="+65" data-min="8" data-max="8">SG +65</option><option value="+966" data-min="9" data-max="9">KSA +966</option><option value="+974" data-min="8" data-max="8">QA +974</option><option value="+977" data-min="8" data-max="10">NP +977</option><option value="">Other</option></select><input id="f-phone" name="phone" type="tel" autocomplete="tel-national" placeholder="Mobile number" required aria-describedby="e-phone"></div><span class="ferr" id="e-phone" role="alert" hidden></span></div>
             <div><label for="f-email">Email <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="e-email"><span class="ferr" id="e-email" role="alert" hidden></span></div>
           </div>
           <div class="row">
@@ -1415,8 +1419,34 @@ a.rc{text-decoration:none}.act:focus-visible{outline:3px solid currentColor;outl
     if (m) { var r = f.querySelector('input[name="segment"][value="' + m[1] + '"]'); if (r) r.checked = true; }
     showSeg();
   })();
-  var phoneEl = document.getElementById('f-phone'), emailEl = document.getElementById('f-email');
-  function phoneOk(){ var v = val('f-phone'); return /^\+?[\d\s().-]+$/.test(v) && /^\d{10,15}$/.test(v.replace(/\D/g, '')); }
+  var phoneEl = document.getElementById('f-phone'), emailEl = document.getElementById('f-email'), codeEl = document.getElementById('f-code');
+  function digits(s){ return s.replace(/\D/g, ''); }
+  function country(){
+    var o = codeEl.options[codeEl.selectedIndex];
+    return { code: digits(o.value), min: +o.getAttribute('data-min'), max: +o.getAttribute('data-max') };
+  }
+  // The number with its country code, or '' if it is missing or the wrong length.
+  function fullPhone(){
+    var v = val('f-phone'), c = country();
+    if (!/^\+?[\d\s().-]+$/.test(v)) return '';
+    if (v.charAt(0) === '+' || v.indexOf('00') === 0) {  // typed with its own country code
+      var all = digits(v).replace(/^00/, '');
+      if (all.indexOf('91') === 0) return all.length === 12 ? '+91 ' + all.slice(2) : '';
+      return all.length >= 8 && all.length <= 15 ? '+' + all : '';
+    }
+    if (!c.code) return '';  // "Other": the number must start with +
+    var n = digits(v).replace(/^0+/, '');
+    if (n.length > c.max && n.indexOf(c.code) === 0) n = n.slice(c.code.length);
+    return n.length >= c.min && n.length <= c.max ? '+' + c.code + ' ' + n : '';
+  }
+  function phoneOk(){ return !!fullPhone(); }
+  function phoneMsg(){
+    var v = val('f-phone'), c = country();
+    if (phoneOk()) return '';
+    if (!v) return 'Please enter your phone or WhatsApp number';
+    if (!c.code || v.charAt(0) === '+') return 'Enter the full number, starting with + and the country code';
+    return 'Enter ' + (c.min === c.max ? c.min : c.min + ' to ' + c.max) + ' digits for this country code';
+  }
   function emailOk(){ var v = val('f-email'); return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
   window.AOS_contactOk = function(){ return phoneOk() && emailOk(); };  // analytics.js counts a lead only when this is true
   function mark(el, msg){
@@ -1426,13 +1456,17 @@ a.rc{text-decoration:none}.act:focus-visible{outline:3px solid currentColor;outl
   }
   function checkContact(){
     var p = phoneOk(), e = emailOk();
-    mark(phoneEl, p ? '' : val('f-phone') ? 'Enter a valid number, at least 10 digits' : 'Please enter your phone or WhatsApp number');
+    mark(phoneEl, phoneMsg());
     mark(emailEl, e ? '' : 'Check the email address, or leave it empty');
     if (!p) phoneEl.focus(); else if (!e) emailEl.focus();
     if (!p || !e) said.textContent = '';
     return p && e;
   }
   phoneEl.addEventListener('input', function(){ if (phoneOk()) mark(phoneEl, ''); });
+  codeEl.addEventListener('change', function(){
+    phoneEl.placeholder = country().code ? 'Mobile number' : '+ code and number';
+    if (phoneEl.getAttribute('aria-invalid') === 'true') mark(phoneEl, phoneMsg());
+  });
   emailEl.addEventListener('input', function(){ if (emailOk()) mark(emailEl, ''); });
   function build(){
     var L = [];
@@ -1445,7 +1479,7 @@ a.rc{text-decoration:none}.act:focus-visible{outline:3px solid currentColor;outl
     L.push(intro[seg] || 'Hello Artist Bridge, I would like to book an act.');
     L.push('');
     if (val('f-name')) L.push('Name: ' + val('f-name'));
-    if (val('f-phone')) L.push('Phone: ' + val('f-phone'));
+    if (val('f-phone')) L.push('Phone: ' + (fullPhone() || val('f-phone')));
     if (val('f-email')) L.push('Email: ' + val('f-email'));
     if (seg === 'corporate' && val('f-company')) L.push('Company: ' + val('f-company'));
     if (seg === 'hotel' && val('f-prop')) L.push('Property: ' + val('f-prop'));
