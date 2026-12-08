@@ -137,12 +137,13 @@ def build_post(p):
      + (f'    <figure class="uhero"><img src="/{esc(im[0])}" alt="{esc(p.get("imageAlt", ""))}" width="{im[1]}" height="{im[2]}" fetchpriority="high"></figure>\n' if im else "") +
      f'    <div class="ucols">\n    <div class="umain">\n'
      f'    <div class="utop"><p>{esc(p["top"])}</p><a class="dark-pill" href="{esc(p["wa"])}" target="_blank" rel="noopener">Get a quote on WhatsApp</a></div>\n'
-     f'    <div class="ubody">{body_html}</div>\n    <div class="ubody ufaq">{faq}</div>\n    </div>\n'
+     f'    <div class="ubody">{body_html}</div>\n'
+     f'    <div class="ucta">\n      <h2>{esc(p["ctaH"])}</h2>\n      <p>{esc(p["ctaP"])}</p>\n'
+     f'      <div class="ask"><a class="dark-pill" href="/#enquiry">Get a quote</a><a class="ghost-pill" href="{esc(p["wa"])}" target="_blank" rel="noopener">Message us on WhatsApp</a>{alt}</div>\n    </div>\n'
+     f'    <div class="ubody ufaq">{faq}</div>\n    </div>\n'
      f'    <aside class="uside"><nav class="utoc" aria-label="In this article"><p class="utoc-h">In this article</p><ul>{toc_html}</ul></nav>'
      f'<div class="uq"><p>{esc(p["top"])}</p><a class="dark-pill" href="{esc(p["wa"])}" target="_blank" rel="noopener">Get a quote on WhatsApp</a></div></aside>\n    </div>\n'
      f'    <div class="ushare"><span>Share this post</span><a href="{esc(share)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="pCopy" data-url="{canon}">Copy link</button></div>\n'
-     f'    <div class="ucta">\n      <h2>{esc(p["ctaH"])}</h2>\n      <p>{esc(p["ctaP"])}</p>\n'
-     f'      <div class="ask"><a class="dark-pill" href="/#enquiry">Get a quote</a><a class="ghost-pill" href="{esc(p["wa"])}" target="_blank" rel="noopener">Message us on WhatsApp</a>{alt}</div>\n    </div>\n'
      '    <p class="kicker umore-k">More to read</p>\n    <div class="ugrid">' + "".join(card(x) for x in more) + '</div>\n  </article>\n</main>\n'
      f'<a class="uwa" href="{esc(p["wa"])}" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">WhatsApp</a>\n' + FOOTER +
      '<script>(function(){var b=document.getElementById("pCopy");if(!b)return;b.onclick=function(){var t=this;try{navigator.clipboard.writeText(t.getAttribute("data-url")).then(function(){t.textContent="Link copied"},function(){t.textContent="Copy failed"})}catch(e){t.textContent="Copy failed"}}})();</script>\n'

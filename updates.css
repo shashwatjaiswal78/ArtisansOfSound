@@ -228,3 +228,5 @@ main.page.uwrap{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(48px,6vw,8
 }
 .ubody h2[id],.ufaq h2[id]{scroll-margin-top:96px}
 .utop{max-width:48em}
+.umain .ucta{margin:clamp(28px,3vw,40px) 0 0}
+.ucols .ufaq{margin-top:clamp(28px,3vw,40px)}
