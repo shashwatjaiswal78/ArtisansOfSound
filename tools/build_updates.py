@@ -91,6 +91,19 @@ def card(p, extra=""):
             f'<time datetime="{iso(p["date"])}">{esc(p["date"])}</time></div></a>')
 
 # ---------- post pages ----------
+
+def add_ids(html_):
+    """Give every <h2> an id and return (html, [(id, text)]) for the contents list."""
+    seen, toc = set(), []
+    def rep(m):
+        txt = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        base = re.sub(r"[^a-z0-9]+", "-", txt.lower()).strip("-")[:48] or "section"
+        i, n = base, 2
+        while i in seen: i, n = f"{base}-{n}", n + 1
+        seen.add(i); toc.append((i, txt))
+        return f'<h2 id="{i}">{m.group(1)}</h2>'
+    return re.sub(r"<h2>(.*?)</h2>", rep, html_), toc
+
 def build_post(p):
     canon = url(p)
     im = post_image(p)
@@ -111,6 +124,10 @@ def build_post(p):
     more = sorted((x for x in posts if x["slug"] != p["slug"]), key=lambda x: x["cat"] != p["cat"])[:3]
     share = "https://wa.me/?text=" + __import__("urllib.parse").parse.quote(p["title"] + " " + canon)
     faq = "<h2>Frequently asked questions</h2>" + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in p["faq"])
+    body_html, toc = add_ids(p["body"])
+    toc.append(("faq", "Frequently asked questions"))
+    faq = faq.replace("<h2>", '<h2 id="faq">', 1)
+    toc_html = "".join(f'<li><a href="#{i}">{esc(x)}</a></li>' for i, x in toc)
     alt = (f'<a class="ghost-pill" href="/{esc(p["alt"][1])}">{esc(p["alt"][0])}</a>' if p.get("alt") else "")
     body = (head(f'{p["title"]} | Artist Bridge', p["intro"], canon, "article", extra, ld, image=im) + header() +
      '<main class="in page uwrap ispost">\n  <article id="uPost">\n'
@@ -118,8 +135,11 @@ def build_post(p):
      f'    <p class="kicker">{esc(p["cat"])}</p>\n    <h1 class="uh">{esc(p["title"])}</h1>\n'
      f'    <p class="umeta"><time datetime="{iso(p["date"])}">{esc(p["date"])}</time>  |  {mins} min read</p>\n'
      + (f'    <figure class="uhero"><img src="/{esc(im[0])}" alt="{esc(p.get("imageAlt", ""))}" width="{im[1]}" height="{im[2]}" fetchpriority="high"></figure>\n' if im else "") +
+     f'    <div class="ucols">\n    <div class="umain">\n'
      f'    <div class="utop"><p>{esc(p["top"])}</p><a class="dark-pill" href="{esc(p["wa"])}" target="_blank" rel="noopener">Get a quote on WhatsApp</a></div>\n'
-     f'    <div class="ubody">{p["body"]}</div>\n    <div class="ubody ufaq">{faq}</div>\n'
+     f'    <div class="ubody">{body_html}</div>\n    <div class="ubody ufaq">{faq}</div>\n    </div>\n'
+     f'    <aside class="uside"><nav class="utoc" aria-label="In this article"><p class="utoc-h">In this article</p><ul>{toc_html}</ul></nav>'
+     f'<div class="uq"><p>{esc(p["top"])}</p><a class="dark-pill" href="{esc(p["wa"])}" target="_blank" rel="noopener">Get a quote on WhatsApp</a></div></aside>\n    </div>\n'
      f'    <div class="ushare"><span>Share this post</span><a href="{esc(share)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="pCopy" data-url="{canon}">Copy link</button></div>\n'
      f'    <div class="ucta">\n      <h2>{esc(p["ctaH"])}</h2>\n      <p>{esc(p["ctaP"])}</p>\n'
      f'      <div class="ask"><a class="dark-pill" href="/#enquiry">Get a quote</a><a class="ghost-pill" href="{esc(p["wa"])}" target="_blank" rel="noopener">Message us on WhatsApp</a>{alt}</div>\n    </div>\n'
