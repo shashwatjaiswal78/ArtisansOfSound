@@ -1525,7 +1525,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
     var sp = document.createElement('span'); sp.textContent = a.l + ' · ' + a.c; cap.appendChild(sp);
     var eq = document.createElement('a'); eq.className = 'enq'; eq.textContent = 'Enquire about this act \u2192'; eq.target = '_blank'; eq.rel = 'noopener';
     eq.href = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('Hi Artist Bridge, I would like to enquire about ' + a.n + ' (' + a.l + ', ' + a.c + ').\n\nEvent: \nDate: \nCity: \nVenue: \nBudget: \n\nPlease share availability and a quote.');
-    eq.setAttribute('aria-label', 'Enquire about ' + a.n + ' on WhatsApp');
+    eq.setAttribute('aria-label', 'Enquire about ' + a.n + ' on WhatsApp'); eq.setAttribute('data-act', a.n); eq.setAttribute('data-format', a.l || ''); eq.setAttribute('data-city', a.c || '');
     eq.addEventListener('click', function(e){ e.stopPropagation(); }); eq.addEventListener('keydown', function(e){ e.stopPropagation(); });
     cap.appendChild(eq);
     fig.appendChild(cap);

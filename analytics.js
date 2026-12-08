@@ -4,6 +4,7 @@
      whatsapp_click  any link to wa.me (floating button, artist "Book", "Ask for videos" ...)
      phone_click     tel: links
      email_click     mailto: links
+     artist_enquiry  the "Enquire about this act" button on an act card: artist_name, artist_format, artist_city, page_path
      select_segment  the homepage enquiry form: wedding | corporate | hotel | other
      generate_lead   the homepage enquiry form: method = whatsapp | email_copy, segment
    These events never include names, phone numbers or message text. */
@@ -41,6 +42,7 @@
     if (!a) return;
     var h = a.getAttribute('href') || '';
     var p = { link_text: label(a), page_path: location.pathname };
+    if (a.classList.contains('enq') && a.hasAttribute('data-act')) ev('artist_enquiry', { artist_name: a.getAttribute('data-act').slice(0, 80), artist_format: (a.getAttribute('data-format') || '').slice(0, 40), artist_city: (a.getAttribute('data-city') || '').slice(0, 40), page_path: location.pathname });
     if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(h)) ev('whatsapp_click', p);
     else if (/^tel:/i.test(h)) ev('phone_click', p);
     else if (/^mailto:/i.test(h)) ev('email_click', p);
