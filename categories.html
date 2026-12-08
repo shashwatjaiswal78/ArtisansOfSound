@@ -33,6 +33,9 @@ main.light{padding-top:0!important}
 .act a.alink{color:inherit;text-decoration:none}
 .act a.alink::after{content:"";position:absolute;inset:0}
 .act a.alink:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:16px}
+.act .enq{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:9px 16px;border-radius:999px;background:var(--ink);color:#FFFFFF;border:1.5px solid var(--ink);font-family:var(--body);font-size:13.5px;font-weight:700;letter-spacing:0;text-transform:none;line-height:1.2;text-decoration:none;cursor:pointer}
+.act .enq:hover{background:transparent;color:var(--ink)}
+.act .enq:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 a.rc{text-decoration:none}.act:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .vlock{overflow:hidden}
 .vm{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(7,5,15,.84)}
@@ -1520,6 +1523,11 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
     if (a.t) { var tg = document.createElement('div'); tg.className = 'tag'; tg.textContent = a.t; cap.appendChild(tg); }
     var b = document.createElement('b'); var href = (window.AOS_LINKS && window.AOS_LINKS.act && window.AOS_LINKS.act[a.n]) || ''; if (href) { var lk = document.createElement('a'); lk.className = 'alink'; lk.href = href; lk.textContent = a.n; b.appendChild(lk); } else { b.textContent = a.n; } cap.appendChild(b);
     var sp = document.createElement('span'); sp.textContent = a.l + ' · ' + a.c; cap.appendChild(sp);
+    var eq = document.createElement('a'); eq.className = 'enq'; eq.textContent = 'Enquire about this act \u2192'; eq.target = '_blank'; eq.rel = 'noopener';
+    eq.href = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('Hi Artist Bridge, I would like to enquire about ' + a.n + ' (' + a.l + ', ' + a.c + ').\n\nEvent: \nDate: \nCity: \nVenue: \nBudget: \n\nPlease share availability and a quote.');
+    eq.setAttribute('aria-label', 'Enquire about ' + a.n + ' on WhatsApp');
+    eq.addEventListener('click', function(e){ e.stopPropagation(); }); eq.addEventListener('keydown', function(e){ e.stopPropagation(); });
+    cap.appendChild(eq);
     fig.appendChild(cap);
     if (!href) { fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Watch ' + a.n); }
     if (!href) fig.addEventListener('click', function(){ openAct(a, fig); });
