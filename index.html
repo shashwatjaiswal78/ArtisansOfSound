@@ -939,6 +939,9 @@ input,select,textarea{width:100%;font-family:var(--body);font-size:16px;color:#F
 textarea{min-height:92px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid #FFFFFF;outline-offset:1px}
 select option{color:#1B1B1D}
+.ferr{display:block;margin-top:6px;font-size:14px;color:#FFB4A9}
+.ferr[hidden]{display:none}
+input[aria-invalid="true"]{border-color:#FFB4A9}
 .send{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;align-items:center}
 .send .dark-pill{background:#FFFFFF;color:var(--ink)}
 .send .dark-pill:hover{background:#EDEAE1}
@@ -1274,6 +1277,10 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
             <div><label for="f-date">Event date</label><input id="f-date" name="date" type="date"></div>
           </div>
           <div class="row">
+            <div><label for="f-phone">Phone or WhatsApp <span style="text-transform:none;letter-spacing:0">(required)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your mobile number" required aria-describedby="e-phone"><span class="ferr" id="e-phone" role="alert" hidden></span></div>
+            <div><label for="f-email">Email <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="e-email"><span class="ferr" id="e-email" role="alert" hidden></span></div>
+          </div>
+          <div class="row">
             <div><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="Where is the event?"></div>
             <div><label for="f-hours">Hours on stage</label>
               <select id="f-hours" name="hours">
@@ -1408,6 +1415,25 @@ a.rc{text-decoration:none}.act:focus-visible{outline:3px solid currentColor;outl
     if (m) { var r = f.querySelector('input[name="segment"][value="' + m[1] + '"]'); if (r) r.checked = true; }
     showSeg();
   })();
+  var phoneEl = document.getElementById('f-phone'), emailEl = document.getElementById('f-email');
+  function phoneOk(){ var v = val('f-phone'); return /^\+?[\d\s().-]+$/.test(v) && /^\d{10,15}$/.test(v.replace(/\D/g, '')); }
+  function emailOk(){ var v = val('f-email'); return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  window.AOS_contactOk = function(){ return phoneOk() && emailOk(); };  // analytics.js counts a lead only when this is true
+  function mark(el, msg){
+    var err = document.getElementById(el.id.replace('f-', 'e-'));
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    err.textContent = msg; err.hidden = !msg;
+  }
+  function checkContact(){
+    var p = phoneOk(), e = emailOk();
+    mark(phoneEl, p ? '' : val('f-phone') ? 'Enter a valid number, at least 10 digits' : 'Please enter your phone or WhatsApp number');
+    mark(emailEl, e ? '' : 'Check the email address, or leave it empty');
+    if (!p) phoneEl.focus(); else if (!e) emailEl.focus();
+    if (!p || !e) said.textContent = '';
+    return p && e;
+  }
+  phoneEl.addEventListener('input', function(){ if (phoneOk()) mark(phoneEl, ''); });
+  emailEl.addEventListener('input', function(){ if (emailOk()) mark(emailEl, ''); });
   function build(){
     var L = [];
     var seg = segment();
@@ -1419,6 +1445,8 @@ a.rc{text-decoration:none}.act:focus-visible{outline:3px solid currentColor;outl
     L.push(intro[seg] || 'Hello Artist Bridge, I would like to book an act.');
     L.push('');
     if (val('f-name')) L.push('Name: ' + val('f-name'));
+    if (val('f-phone')) L.push('Phone: ' + val('f-phone'));
+    if (val('f-email')) L.push('Email: ' + val('f-email'));
     if (seg === 'corporate' && val('f-company')) L.push('Company: ' + val('f-company'));
     if (seg === 'hotel' && val('f-prop')) L.push('Property: ' + val('f-prop'));
     if (val('f-date')) L.push((seg === 'hotel' ? 'Preferred start date: ' : 'Date: ') + val('f-date'));
@@ -1439,10 +1467,12 @@ a.rc{text-decoration:none}.act:focus-visible{outline:3px solid currentColor;outl
     return L.join('\n');
   }
   document.getElementById('waBtn').addEventListener('click', function(){
+    if (!checkContact()) return;
     window.open('https://wa.me/919129237566?text=' + encodeURIComponent(build()), '_blank', 'noopener');
     said.textContent = 'Opening WhatsApp';
   });
   document.getElementById('copyBtn').addEventListener('click', function(){
+    if (!checkContact()) return;
     var text = 'To: artistbridge.in@gmail.com\nSubject: Booking enquiry\n\n' + build();
     function fallback(){
       try {

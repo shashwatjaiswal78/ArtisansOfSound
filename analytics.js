@@ -31,6 +31,7 @@
 
     var btn = t.closest('#waBtn, #copyBtn');
     if (btn) {
+      if (window.AOS_contactOk && !window.AOS_contactOk()) return;  // form not sent: phone missing or wrong
       var city = document.getElementById('f-city'), seg = document.querySelector('#enqForm input[name="segment"]:checked');
       ev('generate_lead', { method: btn.id === 'waBtn' ? 'whatsapp' : 'email_copy', form: 'homepage_enquiry', segment: seg ? seg.value : 'not_chosen', city: city && city.value ? city.value.trim().slice(0, 40) : '' });
       return;
