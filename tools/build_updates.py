@@ -28,8 +28,9 @@ HEAD_ICONS = ('<link rel="icon" href="/favicon.ico" sizes="any">\n'
  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n')
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">\n<link rel="stylesheet" href="/updates.css">\n'
 
-def head(title, desc, canon, og_type="website", extra="", ld=None, css=""):
+def head(title, desc, canon, og_type="website", extra="", ld=None, css="", image=None):
     t, d = esc(title), esc(desc)
+    img_url, iw, ih = (SITE + "/" + image[0], image[1], image[2]) if image else (SITE + "/img/ab-share.jpg", 1200, 630)
     out = ('<!doctype html>\n<html lang="en"><head>\n<meta charset="utf-8">\n'
      '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
      f'<title>{t}</title>\n<meta name="description" content="{d}">\n'
@@ -37,12 +38,12 @@ def head(title, desc, canon, og_type="website", extra="", ld=None, css=""):
      f'<link rel="canonical" href="{canon}">\n' + HEAD_ICONS +
      f'<meta property="og:type" content="{og_type}">\n<meta property="og:site_name" content="Artist Bridge">\n'
      f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
-     f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{SITE}/img/ab-share.jpg">\n'
-     '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+     f'<meta property="og:url" content="{canon}">\n<meta property="og:image" content="{img_url}">\n'
+     f'<meta property="og:image:width" content="{iw}">\n<meta property="og:image:height" content="{ih}">\n'
      + extra +
      '<meta name="twitter:card" content="summary_large_image">\n'
      f'<meta name="twitter:title" content="{t}">\n<meta name="twitter:description" content="{d}">\n'
-     f'<meta name="twitter:image" content="{SITE}/img/ab-share.jpg">\n' + FONTS + css)
+     f'<meta name="twitter:image" content="{img_url}">\n' + FONTS + css)
     if ld:
         out += '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
     return out + '</head><body>\n'
@@ -73,21 +74,31 @@ FOOTER = (
     '<script src="/fab.js" defer></script>\n'
     '<script src="/analytics.js" defer></script>\n')
 
+def post_image(p):
+    """(path, width, height) of a post's own picture (posts.json "image"), or None. Posts without one keep the text cover and the shared share image."""
+    if not p.get("image"): return None
+    from PIL import Image
+    with Image.open(os.path.join(ROOT, p["image"])) as im: w, h = im.size
+    return (p["image"], w, h)
+
 def url(p): return f"{SITE}/updates/{p['slug']}/"
 
 def card(p, extra=""):
-    return (f'<a class="ucard" href="/updates/{p["slug"]}/" data-c="{esc(p["cat"])}"{extra}><div class="ucv c-{esc(p["cat"])}"><div class="ucvi">'
-            f'<span>{esc(p["cat"])}</span><b>{esc(p["cover"])}</b></div></div><div class="ucb"><h3>{esc(p["title"])}</h3>'
+    im = post_image(p)
+    cover = (f'<div class="ucv has-img"><img src="/{esc(im[0])}" alt="" width="{im[1]}" height="{im[2]}" loading="lazy"></div>' if im else
+             f'<div class="ucv c-{esc(p["cat"])}"><div class="ucvi"><span>{esc(p["cat"])}</span><b>{esc(p["cover"])}</b></div></div>')
+    return (f'<a class="ucard" href="/updates/{p["slug"]}/" data-c="{esc(p["cat"])}"{extra}>{cover}<div class="ucb"><h3>{esc(p["title"])}</h3>'
             f'<time datetime="{iso(p["date"])}">{esc(p["date"])}</time></div></a>')
 
 # ---------- post pages ----------
 def build_post(p):
     canon = url(p)
+    im = post_image(p)
     mins = max(2, round(words(p["body"]) / 200))
     org = {"@type": "Organization", "name": "Artist Bridge", "url": SITE + "/",
            "logo": {"@type": "ImageObject", "url": SITE + "/img/ab-lockup-dark.png"}}
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Article", "headline": p["title"], "description": p["intro"], "image": SITE + "/img/ab-share.jpg",
+        {"@type": "Article", "headline": p["title"], "description": p["intro"], "image": (SITE + "/" + im[0]) if im else SITE + "/img/ab-share.jpg",
          "datePublished": iso(p["date"]), "dateModified": iso(p["date"]), "articleSection": p["cat"],
          "mainEntityOfPage": canon, "author": org, "publisher": org, "inLanguage": "en-IN"},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
@@ -101,11 +112,12 @@ def build_post(p):
     share = "https://wa.me/?text=" + __import__("urllib.parse").parse.quote(p["title"] + " " + canon)
     faq = "<h2>Frequently asked questions</h2>" + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in p["faq"])
     alt = (f'<a class="ghost-pill" href="/{esc(p["alt"][1])}">{esc(p["alt"][0])}</a>' if p.get("alt") else "")
-    body = (head(f'{p["title"]} | Artist Bridge', p["intro"], canon, "article", extra, ld) + header() +
+    body = (head(f'{p["title"]} | Artist Bridge', p["intro"], canon, "article", extra, ld, image=im) + header() +
      '<main class="in page uwrap ispost">\n  <article id="uPost">\n'
      f'    <nav class="ucrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/updates.html">Updates</a><span>/</span><span>{esc(p["title"])}</span></nav>\n'
      f'    <p class="kicker">{esc(p["cat"])}</p>\n    <h1 class="uh">{esc(p["title"])}</h1>\n'
      f'    <p class="umeta"><time datetime="{iso(p["date"])}">{esc(p["date"])}</time>  |  {mins} min read</p>\n'
+     + (f'    <figure class="uhero"><img src="/{esc(im[0])}" alt="{esc(p.get("imageAlt", ""))}" width="{im[1]}" height="{im[2]}" fetchpriority="high"></figure>\n' if im else "") +
      f'    <div class="utop"><p>{esc(p["top"])}</p><a class="dark-pill" href="{esc(p["wa"])}" target="_blank" rel="noopener">Get a quote on WhatsApp</a></div>\n'
      f'    <div class="ubody">{p["body"]}</div>\n    <div class="ubody ufaq">{faq}</div>\n'
      f'    <div class="ushare"><span>Share this post</span><a href="{esc(share)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="pCopy" data-url="{canon}">Copy link</button></div>\n'
