@@ -951,6 +951,14 @@ input[aria-invalid="true"]{border-color:#FFB4A9}
 .cc:focus-within .ccv{outline:2px solid #FFFFFF;outline-offset:1px}
 .phone input{flex:1;min-width:0}
 .send{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;align-items:center}
+.enqmore{border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);padding:2px 0}
+.enqmore summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;font-size:15px;color:#FFFFFF;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.enqmore summary::-webkit-details-marker{display:none}
+.enqmore summary::before{content:"+";display:inline-block;width:1em;font-weight:400}
+.enqmore[open] summary::before{content:"\2212"}
+.enqmore summary span{font-weight:400;font-size:13.5px;color:#A8A8AF}
+.enqmore summary:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+.enqmore-in{display:grid;gap:14px;padding:4px 0 16px}
 .send .dark-pill{background:#FFFFFF;color:var(--ink)}
 .send .dark-pill:hover{background:#EDEAE1}
 .send .ghost-w{background:transparent;color:#FFFFFF;border:1.5px solid rgba(255,255,255,.5)}
@@ -1023,7 +1031,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
       <p class="eyebrow">Artist management &middot; Events &middot; Pan-India</p>
       <p class="mid-cap">One call.</p>
       <h1 class="big">The right act.</h1>
-      <p class="lede">Live bands, DJs, International Acts, Anchors and Special Acts for all Venues and Events.</p>
+      <p class="lede">Exceptional entertainment, one team to make it happen. Book live bands, singers, DJs, celebrity performers and special acts for weddings, corporate events, hotels and celebrations across India.</p>
     </div>
   </div>
 
@@ -1083,8 +1091,8 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
 
   <div class="in lower">
     <div class="stage below">
-      <div class="ctas"><a class="pill" href="#enquiry">Plan your date</a><a class="pill ghost" href="#acts" id="watchActs">Watch the acts</a></div>
-      <ul class="promises"><li>One clear quote</li><li>One person to call</li><li>Replacement act if anyone drops out</li></ul>
+      <div class="ctas"><a class="pill" href="#enquiry">Plan your date</a><a class="pill ghost" href="#acts" id="watchActs">Watch the acts</a><a class="pill ghost" href="https://wa.me/919129237566?text=Hi%20Artist%20Bridge%2C%20I%20would%20like%20a%20quote%20for%20an%20event." target="_blank" rel="noopener" id="heroWa">Chat on WhatsApp</a></div>
+      <ul class="promises"><li>One clear quote</li><li>One person to call</li><li>Replacement act if anyone drops out</li><li>Reply within 24 hours</li></ul>
     </div>
     <div class="nums">
       <div><b>260+</b><span>Acts</span></div>
@@ -1237,8 +1245,8 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
       <div class="enq">
         <div>
           <p class="kicker">Plan your date</p>
-          <h2>Tell us the date and the room</h2>
-          <p class="sub">Fill this in and it opens a message on WhatsApp with the details already written out, or copy it as an email. We come back with a shortlist and a quote within 24 hours.</p>
+          <h2>Let&rsquo;s plan your entertainment</h2>
+          <p class="sub">Four quick answers are enough to start: the event, your name, the date and your WhatsApp number. It opens a WhatsApp message with the details already written out, or copy it as an email. We reply with a shortlist and a quote within 24 hours. Know more? Open &ldquo;Add more details&rdquo; for a fuller brief.</p>
           <ul class="contact">
             <li><span role="img" aria-label="Phone" title="Phone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><a href="tel:+919129237566">+91 91292 37566</a></li>
             <li><span role="img" aria-label="Email" title="Email"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg></span><a href="mailto:artistbridge.in@gmail.com">artistbridge.in@gmail.com</a></li>
@@ -1290,6 +1298,12 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
           </div>
           <div class="row">
             <div><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="Where is the event?"></div>
+            <div></div>
+          </div>
+          <details class="enqmore" id="enqMore">
+          <summary>Add more details <span>(optional: act type, genre, budget, hours)</span></summary>
+          <div class="enqmore-in">
+          <div class="row">
             <div><label for="f-hours">Hours on stage</label>
               <select id="f-hours" name="hours">
                 <option>Not decided</option>
@@ -1326,6 +1340,8 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
             <div class="rends"><span>Minimum</span><span>Maximum, up to 20 lakh</span></div>
           </fieldset>
           <div><label for="f-notes">Anything else</label><textarea id="f-notes" name="notes" placeholder="Number of guests, indoor or outdoor, the venue"></textarea></div>
+          </div>
+          </details>
           <div class="send">
             <button class="dark-pill" type="button" id="waBtn">Send on WhatsApp</button>
             <button class="dark-pill ghost-w" type="button" id="copyBtn">Copy as email</button>
@@ -1346,6 +1362,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:clamp(64p
       <div><p class="sf-h">Events</p><a href="/weddings/">Weddings</a><a href="/corporate/">Corporate</a><a href="/hotels/">Hotels</a><a href="/destination-events/">Destination</a><a href="/for-planners/">For planners</a></div>
     </nav>
     <div class="sf-contact"><p class="sf-h">Contact</p><ul><li><a href="tel:+919129237566" aria-label="Phone: +91 91292 37566"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>+91 91292 37566</span></a></li><li><a href="mailto:artistbridge.in@gmail.com" aria-label="Email: artistbridge.in@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg><span>artistbridge.in@gmail.com</span></a></li><li><a href="https://instagram.com/artistbridge.in" target="_blank" rel="noopener" aria-label="Instagram: @artistbridge.in"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>@artistbridge.in</span></a></li></ul></div>
+    <div class="fdisc" style="flex:0 0 100%;max-width:62em;margin:0 0 6px;font-size:13.5px;line-height:1.6;color:var(--ink2,#5B5B61)"><p style="margin:0 0 6px;font-weight:700;color:var(--ink,#1B1B1D)">How booking celebrity and third-party acts works</p><p style="margin:0">Many of our acts are on our own roster. Celebrity and special acts are managed by their own teams, so when you enquire we contact their official management for you, confirm date, availability and fee, and coordinate the booking from there. You deal with one point of contact at Artist Bridge. Availability and fees are always confirmed by the artist&rsquo;s management.</p></div>
     <p class="fdisc" style="flex:0 0 100%;max-width:62em;margin:0;font-size:12.5px;line-height:1.55;color:var(--ink2,#5B5B61)">Artist Bridge does not manage or represent the celebrity and third-party artists named on this site, and a listing does not imply endorsement by or affiliation with the artist or their management. All names, images and trademarks belong to their owners. <a href="/terms.html#third-party-artists" style="color:inherit;text-underline-offset:3px">Read the full notice</a>.</p>
   </div>
 </footer>
