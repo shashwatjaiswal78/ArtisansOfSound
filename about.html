@@ -158,23 +158,50 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line)}
 .band.b1 .nums3 dt{color:#F6F2E8}
 .band.b1 .nums3 dd{color:#BDB5A3}
 .band.b2{background:#FFFFFF;border-block:1px solid var(--line)}
-.band.b4{background:var(--bg,#F6F2E8)}
-.b4 .tsub{max-width:46em;margin:12px 0 0;font-size:17px;color:var(--ink2)}
-.tgrid{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
-.tcard{background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.tcard .tph{aspect-ratio:4/3;background:#14101f;display:grid;place-items:center;overflow:hidden}
-.tcard .tph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.tcard .tph em{font-style:normal;font-family:var(--display);font-weight:900;font-size:clamp(54px,7vw,88px);letter-spacing:.04em;color:rgba(246,242,232,.85)}
-.tcard .tb{padding:20px 22px 24px;display:grid;gap:6px;align-content:start}
-.tcard h3{margin:0;font-family:var(--display);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase}
-.tcard .role{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
-.tcard p{margin:8px 0 0;font-size:15.5px;line-height:1.55}
-.fam{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
-.fam h3{margin:0 0 10px;font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,32px);text-transform:uppercase}
-.fam p{max-width:52em;margin:0 0 16px;font-size:16.5px;line-height:1.6;color:var(--ink2)}
+.band.b4{background:#0B0714;color:#F6F2E8;position:relative;overflow:hidden;isolation:isolate;
+  background-image:radial-gradient(46% 60% at 88% 0%,rgba(70,110,255,.22),transparent 65%),radial-gradient(46% 60% at 10% 0%,rgba(142,107,255,.22),transparent 65%)}
+.b4::before,.b4::after{content:"";position:absolute;inset:-40px;z-index:-1;pointer-events:none;filter:blur(14px);mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 70%);mask-image:linear-gradient(to bottom,#000 0,transparent 70%)}
+.b4::before{background:conic-gradient(from 198deg at 88% -8%,transparent 0 5deg,rgba(165,130,255,.34) 6deg 11deg,transparent 12deg 16deg,rgba(110,230,255,.26) 17deg 21deg,transparent 22deg 360deg)}
+.b4::after{background:conic-gradient(from 128deg at 12% -8%,transparent 0 3deg,rgba(232,201,138,.26) 4deg 9deg,transparent 10deg 14deg,rgba(165,130,255,.30) 15deg 20deg,transparent 21deg 360deg)}
+.b4 .kicker{color:#BDB5A3}.b4 h2{color:#F6F2E8}
+.b4 .tsub{max-width:46em;margin:12px 0 0;font-size:17px;color:#CFC9DB}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes ringspin{to{--a:360deg}}
+.ring{--a:0deg;position:relative;flex:none;width:var(--d,240px);aspect-ratio:1;border-radius:50%;padding:6px;
+  background:conic-gradient(from var(--a),#E8C98A,#8E6BFF,#5FD7FF,#E8C98A);animation:ringspin 9s linear infinite;
+  box-shadow:0 0 70px rgba(142,107,255,.32),0 0 24px rgba(232,201,138,.18)}
+.ring-in{width:100%;height:100%;border-radius:50%;padding:7px;background:#0B0714}
+.pic{width:100%;height:100%;border-radius:50%;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.pp:hover .pic img{transform:scale(1.06)}
+.pp{display:flex;flex-direction:column;align-items:center;text-align:center}
+.plate{position:relative;z-index:2;margin:-28px auto 0;width:max-content;max-width:100%;padding:13px 28px 14px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.plate h3{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,30px);line-height:1;text-transform:uppercase;color:#FFFFFF}
+.plate .role{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E8C98A}
+.pp > p{margin:18px 0 0;max-width:27em;font-size:15.5px;line-height:1.6;color:#CFC9DB}
+.founder{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
+.founder .ring{--d:clamp(240px,27vw,330px)}
+.glass{padding:clamp(22px,3vw,34px);border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.glass p{margin:0 0 14px;font-size:16.5px;line-height:1.65;color:#D8D3E4}
+.glass p:last-child{margin:0}
+.glass p:first-child::first-line{color:#FFFFFF;font-weight:600}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:clamp(44px,6vw,72px);align-items:start}
+.duo .ring{--d:clamp(200px,20vw,250px)}
+.fam{margin-top:clamp(48px,6vw,72px);padding-top:28px;border-top:1px solid rgba(255,255,255,.18)}
+.fam h3{margin:0 0 10px;font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,32px);text-transform:uppercase;color:#FFFFFF}
+.fam p{max-width:52em;margin:0 0 16px;font-size:16.5px;line-height:1.6;color:#CFC9DB}
 .fam ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.fam li{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);font-size:14.5px;font-weight:600}
-@media (max-width:900px){.tgrid{grid-template-columns:1fr;max-width:520px}}
+.fam li{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.06);font-size:14.5px;font-weight:600;color:#F6F2E8}
+@supports (animation-timeline:view()){
+  @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  .pp,.glass{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}.pp,.glass{animation:none}.pic img{transition:none}}
+@media (max-width:900px){.founder{grid-template-columns:1fr;justify-items:center}.founder .ring{--d:min(72vw,300px)}.duo{grid-template-columns:1fr}.duo .ring{--d:min(64vw,250px)}}
 .band.b3{background:#0B0714;color:#F6F2E8;position:relative;overflow:hidden;
   background-image:radial-gradient(46% 70% at 90% 0%,rgba(70,110,255,.2),transparent 65%),radial-gradient(46% 70% at 8% 0%,rgba(110,60,255,.18),transparent 65%)}
 .band .page h2,.band h2{margin-top:0}
@@ -346,11 +373,27 @@ footer{border-top:0}
     <p class="kicker">Leadership</p>
     <h2>The people behind Artist Bridge</h2>
     <p class="tsub">Artist Bridge is run by a family. Maneswita brings the stage, her father brings hospitality, and Arihan makes sure every confirmed booking runs on time.</p>
-    <ul class="tgrid">
-      <li class="tcard"><div class="tph"><img width="1136" height="640" src="img/founder-maneswita.jpg" alt="Maneswita, founder of Artist Bridge" loading="lazy"></div><div class="tb"><h3>Maneswita</h3><span class="role">Founder, Client Relations &amp; Operations</span><p>As a drummer, percussionist, DJ and composer, she has played 500+ shows, from intimate gigs to large festivals, in clubs, colleges, corporate events and abroad. She knows what an artist needs to give a great show, and what a planner needs to trust that it will happen.</p><p>That experience is the reason we are good at this. She knows which questions to ask before a booking, what a soundcheck really takes, how a set should be paced for a crowd and which act truly fits a room. She can tell a reasonable rider from one that will not work on the night.</p></div></li>
-      <li class="tcard"><div class="tph"><img width="900" height="675" src="img/team-maheshwar.jpg" alt="Maheshwar Jaiswal, co-founder of Artist Bridge" loading="lazy"></div><div class="tb"><h3>Maheshwar Jaiswal</h3><span class="role">Co-Founder &amp; Partnerships</span><p>With years of experience in hospitality and business, and a wide circle of contacts built across the family&rsquo;s ventures, he brings the relationships and sound judgement that help Artist Bridge grow and stay dependable.</p></div></li>
-      <li class="tcard"><div class="tph"><img width="900" height="675" src="img/team-arihan.jpg" alt="Arihan Jaiswaal, growth and operations at Artist Bridge" loading="lazy"></div><div class="tb"><h3>Arihan Jaiswaal</h3><span class="role">Social Media &amp; Growth</span></div></li>
-    </ul>
+    <div class="founder">
+      <article class="pp">
+        <div class="ring"><div class="ring-in"><div class="pic"><img width="800" height="800" src="img/team-maneswita-sq.jpg" alt="Maneswita, founder of Artist Bridge, playing drums on a boat" loading="lazy"></div></div></div>
+        <div class="plate"><h3>Maneswita</h3><span class="role">Founder, Client Relations &amp; Operations</span></div>
+      </article>
+      <div class="glass">
+        <p>As a drummer, percussionist, DJ and composer, she has played 500+ shows, from intimate gigs to large festivals, in clubs, colleges, corporate events and abroad. She knows what an artist needs to give a great show, and what a planner needs to trust that it will happen.</p>
+        <p>That experience is the reason we are good at this. She knows which questions to ask before a booking, what a soundcheck really takes, how a set should be paced for a crowd and which act truly fits a room. She can tell a reasonable rider from one that will not work on the night.</p>
+      </div>
+    </div>
+    <div class="duo">
+      <article class="pp">
+        <div class="ring"><div class="ring-in"><div class="pic"><img width="800" height="800" src="img/team-maheshwar-sq.jpg" alt="Maheshwar Jaiswal, co-founder of Artist Bridge" loading="lazy"></div></div></div>
+        <div class="plate"><h3>Maheshwar Jaiswal</h3><span class="role">Co-Founder &amp; Partnerships</span></div>
+        <p>With years of experience in hospitality and business, and a wide circle of contacts built across the family&rsquo;s ventures, he brings the relationships and sound judgement that help Artist Bridge grow and stay dependable.</p>
+      </article>
+      <article class="pp">
+        <div class="ring"><div class="ring-in"><div class="pic"><img width="800" height="800" src="img/team-arihan-sq.jpg" alt="Arihan Jaiswaal, social media and growth at Artist Bridge" loading="lazy"></div></div></div>
+        <div class="plate"><h3>Arihan Jaiswaal</h3><span class="role">Social Media &amp; Growth</span></div>
+      </article>
+    </div>
     <div class="fam">
       <h3>A family with roots in business</h3>
       <p>We are a joint family with businesses across hospitality, premium retail in Lucknow and real estate. That experience in running venues, serving customers and keeping promises is what we bring to every event we book.</p>
