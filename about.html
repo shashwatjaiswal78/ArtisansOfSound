@@ -182,21 +182,14 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line)}
 .plate h3{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,30px);line-height:1;text-transform:uppercase;color:#FFFFFF}
 .plate .role{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E8C98A}
 .pp > p{margin:18px 0 0;max-width:27em;font-size:15.5px;line-height:1.6;color:#CFC9DB}
-.founder{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
-.founder .ring{--d:clamp(240px,27vw,330px)}
-.glass{padding:clamp(22px,3vw,34px);border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.glass p{margin:0 0 14px;font-size:16.5px;line-height:1.65;color:#D8D3E4}
-.glass p:last-child{margin:0}
-.glass p:first-child::first-line{color:#FFFFFF;font-weight:600}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:clamp(44px,6vw,72px);align-items:start}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:clamp(36px,5vw,56px);align-items:start}
 .duo .ring{--d:clamp(200px,20vw,250px)}
 @supports (animation-timeline:view()){
   @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-  .pp,.glass{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .pp{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
 }
-@media (prefers-reduced-motion:reduce){.ring{animation:none}.pp,.glass{animation:none}.pic img{transition:none}}
-@media (max-width:900px){.founder{grid-template-columns:1fr;justify-items:center}.founder .ring{--d:min(72vw,300px)}.duo{grid-template-columns:1fr}.duo .ring{--d:min(64vw,250px)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}.pp{animation:none}.pic img{transition:none}}
+@media (max-width:900px){.duo{grid-template-columns:1fr}.duo .ring{--d:min(64vw,250px)}}
 .band.b3{background:#0B0714;color:#F6F2E8;position:relative;overflow:hidden;
   background-image:radial-gradient(46% 70% at 90% 0%,rgba(70,110,255,.2),transparent 65%),radial-gradient(46% 70% at 8% 0%,rgba(110,60,255,.18),transparent 65%)}
 .band .page h2,.band h2{margin-top:0}
@@ -367,17 +360,7 @@ footer{border-top:0}
 <section class="band b4" id="team"><div class="in">
     <p class="kicker">Leadership</p>
     <h2>The people behind Artist Bridge</h2>
-    <p class="tsub">Artist Bridge is run by a family. Maneswita brings the stage, her father brings hospitality, and Arihan makes sure every confirmed booking runs on time.</p>
-    <div class="founder">
-      <article class="pp">
-        <div class="ring"><div class="ring-in"><div class="pic"><img width="800" height="800" src="img/team-maneswita-sq.jpg" alt="Maneswita, founder of Artist Bridge, playing drums on a boat" loading="lazy"></div></div></div>
-        <div class="plate"><h3>Maneswita</h3><span class="role">Founder, Client Relations &amp; Operations</span></div>
-      </article>
-      <div class="glass">
-        <p>As a drummer, percussionist, DJ and composer, she has played 500+ shows, from intimate gigs to large festivals, in clubs, colleges, corporate events and abroad. She knows what an artist needs to give a great show, and what a planner needs to trust that it will happen.</p>
-        <p>That experience is the reason we are good at this. She knows which questions to ask before a booking, what a soundcheck really takes, how a set should be paced for a crowd and which act truly fits a room. She can tell a reasonable rider from one that will not work on the night.</p>
-      </div>
-    </div>
+    <p class="tsub">Artist Bridge is a family-run company. Alongside Maneswita, Maheshwar and Arihan help it grow.</p>
     <div class="duo">
       <article class="pp">
         <div class="ring"><div class="ring-in"><div class="pic"><img width="800" height="800" src="img/team-maheshwar-sq.jpg" alt="Maheshwar Jaiswal, co-founder of Artist Bridge" loading="lazy"></div></div></div>
